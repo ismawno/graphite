@@ -612,8 +612,7 @@ Result Compilation_Create(const CompilationSpecs &specs, const CompilationFlags 
     gatherFilePaths(specs.Libraries);
     gatherFilePaths(specs.Modules);
 
-    TKit::StackArray<TKit::TierString> visited{};
-    visited.Reserve(allModules.GetSize());
+    TKit::TierArray<TKit::TierString> visited{};
     for (const auto &mod : allModules)
         for (SlangInt32 i = 0; i < mod->getDependencyFileCount(); ++i)
         {
